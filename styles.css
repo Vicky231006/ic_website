@@ -1,0 +1,203 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-y: scroll;
+  background: #ffffff;
+  color: #333;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: #9045b5;
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+}
+
+.logo {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 300;
+}
+
+/* ================= PAGE SCROLL ================= */
+.container {
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+  overscroll-behavior: none;
+  scroll-behavior: smooth;
+}
+
+/* ================= SECTIONS ================= */
+.section {
+  height: 100vh;
+  scroll-snap-align: start;
+  padding: 6rem 2rem 4rem; /* top padding accounts for navbar */
+  display: flex;
+  flex-direction: column;
+  scroll-snap-stop: always; 
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.light-bg {
+  background: #f6effa; /* soft lavender tint */
+}
+
+/* ================= HERO ================= */
+.hero {
+  position: relative;
+  color: white;
+  overflow: hidden;
+}
+
+/* background image slides */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.55);
+  z-index: 1;
+}
+
+/* text above image */
+.hero .carousel {
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 2;
+  color: #F5F3F7;
+}
+
+.carousel {
+  font-size: 2.4rem;
+  max-width: 900px;
+  text-shadow: 0 3px 12px rgba(0,0,0,0.6);
+}
+
+/* ================= CAROUSEL ================= */
+.slide {
+  display: none;
+}
+
+.slide.active {
+  display: block;
+}
+
+
+/* ================= PROGRAM CARDS ================= */
+.cards {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  max-width: 900px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  width: 260px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* ================= GALLERY ================= */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  max-width: 900px;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* ================= DONATION ================= */
+.donate-box {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  margin-top: 10px;
+}
+
+/* ================= VOLUNTEER FORM ================= */
+.volunteer-form {
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.volunteer-form input,
+.volunteer-form textarea {
+  padding: 0.8rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.volunteer-form button {
+  background: #9045b5;
+  color: white;
+  border: none;
+  padding: 0.9rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* ================= FADE ANIMATION ================= */
+.fade-section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ================= MOBILE TWEAKS ================= */
+@media (max-width: 768px) {
+  .carousel {
+    font-size: 1.6rem;
+  }
+
+  .cards {
+    gap: 1rem;
+  }
+}
